@@ -25,6 +25,13 @@ const FALLBACK_ICON = `data:image/svg+xml,${encodeURIComponent(
 const DESCRIPTION =
   "Jakarta-based product designer who turns everyday problems into simple, useful products. Explore selected work, experience, and CV.";
 
+const PORTFOLIO_SHARE_IMAGE = {
+  url: "/portfolio-share-card.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Ammar Hisyam Fakhrudin, Product Designer in Jakarta, with selected interface designs from his portfolio.",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -42,9 +49,9 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "/",
     locale: "en_US",
-    images: [{ url: "/case-studies/nomory-cover.webp", width: 1672, height: 941, alt: "Nomory meal diary interface on mobile" }],
+    images: [PORTFOLIO_SHARE_IMAGE],
   },
-  twitter: { card: "summary_large_image", title: "Ammar Hisyam Fakhrudin | Product Designer", description: DESCRIPTION, images: ["/case-studies/nomory-cover.webp"] },
+  twitter: { card: "summary_large_image", title: "Ammar Hisyam Fakhrudin | Product Designer", description: DESCRIPTION, images: [PORTFOLIO_SHARE_IMAGE] },
   robots: { index: true, follow: true },
 };
 
