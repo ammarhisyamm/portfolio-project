@@ -26,10 +26,10 @@ const DESCRIPTION =
   "Jakarta-based product designer who turns everyday problems into simple, useful products. Explore selected work, experience, and CV.";
 
 const PORTFOLIO_SHARE_IMAGE = {
-  url: "/portfolio-share-card.jpg",
+  url: "/portfolio-monitor-preview.jpg",
   width: 1200,
   height: 630,
-  alt: "Ammar Hisyam Fakhrudin, Product Designer in Jakarta, with selected interface designs from his portfolio.",
+  alt: "Ammar Hisyam’s product design portfolio homepage displayed on a desktop monitor.",
 };
 
 export const metadata: Metadata = {
