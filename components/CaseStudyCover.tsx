@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { CaseStudy } from "@/lib/content";
 import { cardCover, caseStudyCover } from "@/lib/case-study-visuals";
 import { caseStudyPreview } from "@/lib/case-study-previews";
@@ -10,6 +11,13 @@ export default function CaseStudyCover({ study, onOpen }: { study: CaseStudy; on
     <div className={`case-cover-art case-cover-${preview.kind}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="case-cover-scene" src={preview.scene} alt="" loading="lazy" decoding="async" />
+      {/* More real screens wait behind the device and fan out on hover. */}
+      <div className="case-cover-peeks" aria-hidden="true">
+        {preview.extras.map((src, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={src} className="case-cover-peek" src={src} alt="" loading="lazy" decoding="async" style={{ "--p": i } as CSSProperties} />
+        ))}
+      </div>
       <div className="case-cover-device">
         {preview.kind === "desktop" && (
           <div className="case-cover-browser" aria-hidden="true"><i /><i /><i /></div>
