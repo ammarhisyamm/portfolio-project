@@ -3,11 +3,12 @@
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 import Link from "next/link";
 import type { FooterContent } from "@/lib/content";
-import AsciiLandscape from "./AsciiLandscape";
+import FooterLandscape from "./FooterLandscape";
 
 export default function SiteFooter({ footer }: { footer: FooterContent }) {
   return (
-    <footer className="panel mb-9 mt-3 grid gap-8 overflow-hidden p-5 pb-0 sm:p-8 sm:pb-0 lg:grid-cols-[1.4fr_auto] lg:gap-14 lg:p-10 lg:pb-0">
+    <footer className="site-footer">
+      <div className="site-footer-inner grid gap-8 lg:grid-cols-[1.4fr_auto] lg:gap-14">
       <div>
         <p className="kicker mb-3">
           {footer.note}
@@ -52,10 +53,11 @@ export default function SiteFooter({ footer }: { footer: FooterContent }) {
           Back to top <ArrowUp size={11} className="inline" aria-hidden="true" />
         </button>
       </div>
-      <small className="border-t border-line pt-4  text-[10px] uppercase tracking-[0.04em] text-muted lg:col-span-2">
+      <small className="border-t border-black/10 pt-4 text-[10px] uppercase tracking-[0.04em] text-muted lg:col-span-2">
         © {new Date().getFullYear()} Hisyam. Jakarta, Indonesia.
       </small>
-      <AsciiLandscape className="-mx-5 -mt-6 w-[calc(100%+2.5rem)] sm:-mx-8 sm:w-[calc(100%+4rem)] lg:col-span-2 lg:-mx-10 lg:-mt-10 lg:w-[calc(100%+5rem)]" />
+      </div>
+      <FooterLandscape />
     </footer>
   );
 }
