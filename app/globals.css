@@ -1152,7 +1152,7 @@ html[data-intro]:has(.intro), html[data-intro]:has(.intro) body { overflow: hidd
   border-radius: clamp(9px, 2vw, 20px);
 }
 .case-cover-hint {
-  position: absolute; z-index: 4; left: 50%; bottom: 14px; transform: translateX(-50%);
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   padding: 10px 16px; border-radius: 999px; background: rgb(22 22 22 / .92);
   color: #fff; font-size: 13px; font-weight: 500;
   white-space: nowrap; pointer-events: none; opacity: 0;
@@ -1161,42 +1161,12 @@ html[data-intro]:has(.intro), html[data-intro]:has(.intro) body { overflow: hidd
 @media (hover: hover) and (pointer: fine) {
   .case-cover-open:hover .case-cover-hint { opacity: 1; }
 }
-
-/* Hover reel: like a GIF, each frame brings its own backdrop and its own arrangement of real screens. */
-.case-cover-device { z-index: 2; }
-.reel-frame { position: absolute; inset: 0; z-index: 3; overflow: hidden; opacity: 0; pointer-events: none; }
-.reel-frame[data-on="true"] { opacity: 1; }
-.reel-shot { position: absolute; display: block; overflow: hidden; background: #fff; }
-.reel-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.reel-shot.is-desk { aspect-ratio: 16 / 10; border: 1px solid rgb(255 255 255 / .85); border-radius: clamp(7px, 1.3vw, 12px); box-shadow: 0 2px 6px rgb(0 0 0 / .08), 0 22px 44px -14px rgb(20 24 40 / .32); }
-.reel-shot.is-phone { aspect-ratio: 780 / 1688; border: clamp(3px, .55vw, 5px) solid #1d1c1b; border-radius: clamp(12px, 2.4vw, 24px); box-shadow: 0 22px 40px -14px rgb(20 20 20 / .4); }
-.reel-shot.is-phone img { border-radius: clamp(9px, 1.9vw, 19px); }
-
-/* hero: one screen, big and slightly turned */
-.reel-hero.reel-desktop .reel-shot { left: 10%; top: 13%; width: 80%; transform: perspective(1200px) rotateX(9deg) rotateY(-7deg); }
-.reel-hero.reel-mobile .reel-shot { left: 50%; top: 7%; height: 112%; translate: -50% 0; rotate: -8deg; }
-/* stack: three screens layered like a deck */
-.reel-stack.reel-desktop .reel-shot { width: 58%; left: calc(6% + var(--i) * 15%); top: calc(7% + var(--i) * 15%); }
-.reel-stack.reel-mobile .reel-shot { height: 82%; top: calc(11% + var(--i) * 0%); left: calc(50% + (var(--i) - 1) * 21%); translate: -50% 0; rotate: calc((var(--i) - 1) * 9deg); }
-.reel-stack.reel-mobile .reel-shot:nth-child(2) { z-index: 2; top: 7%; height: 88%; }
-/* zoom: a close crop of one part of the screen */
-.reel-zoom .reel-shot { inset: 10% 8%; border-radius: clamp(10px, 1.8vw, 18px); border: 1px solid rgb(255 255 255 / .9); aspect-ratio: auto; }
-.reel-zoom .reel-shot img { width: 100%; height: 100%; transform-origin: var(--fx, 50%) var(--fy, 40%); transform: scale(2.1); object-position: var(--fx, 50%) var(--fy, 40%); }
-.reel-zoom.reel-mobile .reel-shot img { transform: scale(1.02); object-fit: cover; }
-/* duo: two devices side by side */
-.reel-duo.reel-desktop .reel-shot.is-desk { left: 5%; top: 16%; width: 70%; }
-.reel-duo.reel-desktop .reel-shot.is-phone { right: 7%; top: 10%; height: 82%; }
-.reel-duo.reel-mobile .reel-shot { top: 9%; height: 84%; left: calc(50% + (var(--i) * 2 - 1) * 13%); translate: -50% 0; rotate: calc((var(--i) * 2 - 1) * 4deg); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .reel-frame { transition: opacity 360ms ease; }
-  .reel-shot { transition: transform 700ms cubic-bezier(.22, 1, .36, 1), opacity 500ms ease; transition-delay: calc(var(--i) * 70ms); }
-  .reel-frame:not([data-on="true"]) .reel-shot { opacity: 0; transform: translateY(8%) scale(.96); }
-  .reel-hero.reel-desktop:not([data-on="true"]) .reel-shot { transform: perspective(1200px) rotateX(14deg) rotateY(-12deg) translateY(8%); }
-  .reel-zoom .reel-shot img { transition: transform 1300ms cubic-bezier(.22, 1, .36, 1); }
-  .reel-zoom:not([data-on="true"]) .reel-shot img { transform: scale(1.4); }
-  .case-cover-scene { transition: transform 700ms cubic-bezier(.22, 1, .36, 1); }
-  .case-cover[data-playing="true"] .case-cover-scene { transform: scale(1.03); }
+@media (max-width: 639px) {
+  .case-cover { aspect-ratio: 4 / 3; }
+  .case-cover-desktop .case-cover-device { inset: 9% -27% -12% 8%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-cover-hint { transition: none; }
 }
 
 /* Book jackets stay readable on a light shelf, with a hinged front cover. */
