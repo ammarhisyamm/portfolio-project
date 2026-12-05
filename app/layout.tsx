@@ -76,9 +76,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <SiteHeader logo={content.branding.logo} workLabel={content.menu.workLabel} />
             <PageTransition>{children}</PageTransition>
           </div>
-          <div className="mx-auto w-full max-w-[720px] px-4 pb-28 sm:px-6 md:pb-0">
-            <SiteFooter footer={content.footer} />
-          </div>
+          <SiteFooter footer={content.footer} />
           <MobileTabBar />
           <DesignLabLauncher />
           </div>
