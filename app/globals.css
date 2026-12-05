@@ -1152,7 +1152,7 @@ html[data-intro]:has(.intro), html[data-intro]:has(.intro) body { overflow: hidd
   border-radius: clamp(9px, 2vw, 20px);
 }
 .case-cover-hint {
-  position: absolute; z-index: 4; left: 50%; bottom: 14px; transform: translateX(-50%);
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   padding: 10px 16px; border-radius: 999px; background: rgb(22 22 22 / .92);
   color: #fff; font-size: 13px; font-weight: 500;
   white-space: nowrap; pointer-events: none; opacity: 0;
@@ -1161,29 +1161,12 @@ html[data-intro]:has(.intro), html[data-intro]:has(.intro) body { overflow: hidd
 @media (hover: hover) and (pointer: fine) {
   .case-cover-open:hover .case-cover-hint { opacity: 1; }
 }
-
-/* Hover reel: the device plays through a few real screens like a GIF, with story-style progress ticks. */
-.case-cover-device { z-index: 2; }
-.case-cover-reel { position: relative; }
-.case-cover-mobile .case-cover-reel { height: 100%; }
-.case-cover-frame { position: absolute; inset: 0; opacity: 0; transform: translateY(3%); }
-.case-cover-desktop .case-cover-frame { bottom: auto; }
-.case-cover-frame[data-on="true"] { opacity: 1; transform: none; }
-.case-cover-progress {
-  position: absolute; z-index: 3; left: 50%; top: 12px; transform: translateX(-50%);
-  display: flex; gap: 4px; padding: 5px 7px; border-radius: 999px;
-  background: rgb(22 22 22 / .32); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  opacity: 0; pointer-events: none;
+@media (max-width: 639px) {
+  .case-cover { aspect-ratio: 4 / 3; }
+  .case-cover-desktop .case-cover-device { inset: 9% -27% -12% 8%; }
 }
-.case-cover-progress i { width: 16px; height: 3px; border-radius: 2px; background: rgb(255 255 255 / .4); }
-.case-cover-progress i[data-on="true"] { background: #fff; }
-.case-cover[data-playing="true"] .case-cover-progress { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .case-cover-frame { transition: opacity 260ms ease, transform 420ms cubic-bezier(.22, 1, .36, 1); }
-  .case-cover-progress { transition: opacity 200ms ease; }
-  .case-cover-progress i { transition: background-color 200ms ease; }
-  .case-cover-scene { transition: transform 700ms cubic-bezier(.22, 1, .36, 1); }
-  .case-cover[data-playing="true"] .case-cover-scene { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) {
+  .case-cover-hint { transition: none; }
 }
 
 /* Book jackets stay readable on a light shelf, with a hinged front cover. */
@@ -1317,14 +1300,13 @@ html[data-intro]:has(.intro), html[data-intro]:has(.intro) body { overflow: hidd
 /* Full-width footer that ends in a soft engraved landscape; the pointer acts as a magnifier. */
 .site-footer {
   position: relative;
-  max-width: 1440px;
-  margin: 56px auto 0;
+  width: 100%;
+  margin: 56px 0 0;
   overflow: hidden;
   background: linear-gradient(to bottom, var(--site-bg, #fff), #f6f3ed 46%);
 }
 .site-footer-inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; padding: 48px 16px 0; }
 @media (min-width: 640px) { .site-footer-inner { padding: 64px 24px 0; } }
-@media (min-width: 1440px) { .site-footer { border-radius: 32px 32px 0 0; } }
 .footer-landscape {
   position: relative;
   z-index: 1;
