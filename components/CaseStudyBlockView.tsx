@@ -854,20 +854,20 @@ export default function CaseStudyBlockView({ block, chapter: chapterNo }: { bloc
         <>
           {header("Metrics")}
           {(block.metrics?.length ?? 0) > 0 && (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="metric-grid">
               {block.metrics.map((m, i) => (
-                <div key={i} className={`border-t ${RULE} py-5`}>
+                <div key={i} className={`metric-card border-t ${RULE}`}>
                   <div className="text-[clamp(28px,3.6vw,44px)] font-normal leading-none tracking-[-0.05em] text-ink">{m.value}</div>
                   <div className="mt-3 text-[13px] leading-[1.5] text-sub">{m.label}</div>
                   {m.bar && (
                     <div className={`mt-4 grid gap-2 border-t ${RULE} pt-4 text-[12px] text-sub`}>
                       {[["Before", m.bar.from, m.bar.fromLabel, "bg-[#9e9e9e]"], ["Target", m.bar.to, m.bar.toLabel, "bg-ink"]].map(([name, pct, text, tone]) => (
-                        <div key={name as string} className="grid grid-cols-[52px_1fr_auto] items-center gap-3">
+                        <div key={name as string} className="metric-row">
                           <span className="text-muted">{name as string}</span>
                           <span className="h-2 overflow-hidden rounded-full bg-[#ededed]">
-                            <span className={`block h-full rounded-full ${tone as string}`} style={{ width: `${pct as number}%` }} />
+                            <span className={`metric-fill block h-full rounded-full ${tone as string}`} style={{ width: `${pct as number}%` }} />
                           </span>
-                          <span className="text-ink">{text as string}</span>
+                          <span className="text-right text-ink tabular-nums">{text as string}</span>
                         </div>
                       ))}
                     </div>

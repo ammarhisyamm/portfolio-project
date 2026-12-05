@@ -35,7 +35,7 @@ export default async function AboutUsPage() {
     <div className="page-stack grid pb-16 pt-3">
       <section className="panel p-5 sm:p-8">
         <span className="kicker">About</span>
-        <h1 className="t-display mt-3 max-w-[600px]">
+        <h1 className="about-intro mt-3">
           {about.introTitle}
         </h1>
         <p className="t-lede mt-4">{about.introBody}</p>

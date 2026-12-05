@@ -9,6 +9,7 @@ import PageTransition from "@/components/PageTransition";
 import MobileTabBar from "@/components/MobileTabBar";
 import DesignLabLauncher from "@/components/DesignLabLauncher";
 import IntroLoader from "@/components/IntroLoader";
+import ScrollReveal from "@/components/ScrollReveal";
 import { INTRO_BOOTSTRAP } from "@/lib/intro";
 import { getContent } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
@@ -77,6 +78,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <PageTransition>{children}</PageTransition>
           </div>
           <SiteFooter footer={content.footer} />
+          <ScrollReveal />
           <MobileTabBar />
           <DesignLabLauncher />
           </div>
