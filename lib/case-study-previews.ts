@@ -1,34 +1,53 @@
+/**
+ * Shot-style covers, in the spirit of a Dribbble shot: real screens laid out cleanly on a
+ * backdrop that belongs to the study. Apps show three phone screens in a row; web products
+ * show a browser window, with the phone version overlapping it.
+ */
 type CoverPreview = {
-  kind: "desktop" | "mobile";
-  scene: string;
-  screen: string;
+  layout: "trio" | "web";
+  /** CSS background for the backdrop. */
+  bg: string;
+  /** Optional photo behind the screens, softened so the UI stays the subject. */
+  photo?: string;
+  /** trio: three phone screens, left to right. web: the desktop screen, then an optional phone screen. */
+  screens: string[];
   alt: string;
 };
 
+const at = (slug: string) => (name: string) => `/case-studies/${slug}/${name}.webp`;
+const S = at("synqra"), O = at("offstories"), N = at("nomory"), Q = at("quriz"), J = at("jeam");
+
 const PREVIEWS: Record<string, CoverPreview> = {
   synqra: {
-    kind: "desktop",
-    scene: "/case-studies/synqra/cover-scene.webp",
-    screen: "/case-studies/synqra/ai-review.webp",
-    alt: "Synqra’s AI review dashboard against a blue glass studio backdrop",
+    layout: "web",
+    bg: "radial-gradient(120% 90% at 20% 0%, #8fb2ff 0%, #3d63f0 45%, #1c2fa8 100%)",
+    screens: [S("ai-review"), S("mobile-flow")],
+    alt: "Synqra’s AI review in a browser window with the mobile flow beside it, on a cobalt blue gradient",
   },
   offstories: {
-    kind: "desktop",
-    scene: "/case-studies/offstories/cover-scene.webp",
-    screen: "/case-studies/offstories/dashboard.webp",
-    alt: "OffStories’ wedding planning dashboard against a table dressed in ivory linen and flowers",
+    layout: "web",
+    bg: "linear-gradient(150deg, #ffe7cf 0%, #f6b48f 48%, #e48a74 100%)",
+    screens: [O("dashboard"), O("mobile-dashboard")],
+    alt: "The OffStories wedding dashboard in a browser window with the phone version beside it, on a warm peach gradient",
   },
   nomory: {
-    kind: "mobile",
-    scene: "/case-studies/nomory/cover-scene.webp",
-    screen: "/case-studies/nomory/screen-today.webp",
-    alt: "Nomory’s meal diary on a phone framed by coffee, toast and morning light",
+    layout: "trio",
+    bg: "#efe7dc",
+    photo: "/case-studies/nomory/cover-scene.webp",
+    screens: [N("screen-calendar"), N("screen-today"), N("screen-meal")],
+    alt: "Three Nomory screens, calendar, today and a meal entry, over a morning breakfast table",
   },
   quriz: {
-    kind: "mobile",
-    scene: "/case-studies/quriz/cover-scene.webp",
-    screen: "/case-studies/quriz/v3-home.webp",
-    alt: "Quriz’s practice screen on a phone in a sunlit room with an ivory arch and patterned tiles",
+    layout: "trio",
+    bg: "linear-gradient(160deg, #dcecff 0%, #e9e1ff 55%, #fde3f1 100%)",
+    screens: [Q("v3-quiz"), Q("v3-home"), Q("v3-progress")],
+    alt: "Three Quriz screens, a quiz question, the home screen and progress, on a soft sky to lilac gradient",
+  },
+  jeam: {
+    layout: "trio",
+    bg: "#ececef",
+    screens: [J("home"), J("running"), J("achievement")],
+    alt: "Three Jeam screens, home, a live run and the run summary, on a light grey backdrop",
   },
 };
 

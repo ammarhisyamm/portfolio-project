@@ -1169,6 +1169,46 @@ html[data-intro]:has(.intro), html[data-intro]:has(.intro) body { overflow: hidd
   .case-cover-hint { transition: none; }
 }
 
+/* Shot-style covers: real screens laid out cleanly on a backdrop that belongs to the study. */
+.case-cover-art[class*="shot-"] { overflow: hidden; }
+.shot-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(2px) saturate(.9); transform: scale(1.04); opacity: .9; }
+.shot-row {
+  position: absolute; inset: 8% 0 0; display: flex; justify-content: center; align-items: flex-start;
+  gap: 2.6%;
+}
+.shot-screen {
+  height: 88%; width: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top;
+  border-radius: clamp(10px, 2.2vw, 20px);
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 18px 36px -16px rgb(20 20 30 / .35);
+}
+.shot-browser {
+  position: absolute; left: 8%; right: 8%; top: 11%;
+  overflow: hidden; border-radius: clamp(8px, 1.5vw, 14px) clamp(8px, 1.5vw, 14px) 0 0;
+  background: #fff;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .08), 0 30px 60px -20px rgb(10 14 40 / .45);
+}
+.shot-browser-bar { display: flex; align-items: center; gap: 5px; height: clamp(16px, 2.6vw, 24px); padding-inline: 10px; background: #f3f3f4; border-bottom: 1px solid #e6e6e8; }
+.shot-browser-bar i { width: 6px; height: 6px; border-radius: 50%; background: #d4d4d8; }
+.shot-browser-bar span { flex: 0 1 38%; height: 52%; margin-inline: auto; border-radius: 99px; background: #e4e4e7; }
+.shot-browser img { display: block; width: 100%; height: auto; }
+.shot-phone {
+  position: absolute; right: 5%; top: 30%; height: 82%; width: auto; aspect-ratio: 780 / 1688;
+  object-fit: cover; object-position: top;
+  border-radius: clamp(10px, 2vw, 18px);
+  border: clamp(2px, .4vw, 4px) solid #fff;
+  box-shadow: 0 24px 46px -14px rgb(10 14 40 / .5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shot-browser, .shot-phone, .shot-screen { transition: transform 600ms cubic-bezier(.22, 1, .36, 1); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .case-cover-open:hover .shot-browser { transform: translateY(-2%); }
+  .case-cover-open:hover .shot-phone { transform: translateY(-5%); }
+  .case-cover-open:hover .shot-screen:nth-child(odd) { transform: translateY(-3%); }
+  .case-cover-open:hover .shot-screen:nth-child(2) { transform: translateY(2%); }
+}
+
 /* Book jackets stay readable on a light shelf, with a hinged front cover. */
 .blog-shelf { container-type: inline-size; margin-top: 1.25rem; }
 .blog-shelf + .blog-shelf { margin-top: 2rem; }

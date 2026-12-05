@@ -7,16 +7,31 @@ export default function CaseStudyCover({ study, onOpen }: { study: CaseStudy; on
   const preview = caseStudyPreview(study.slug);
   const fallback = cardCover(study.slug);
   const artwork = preview ? (
-    <div className={`case-cover-art case-cover-${preview.kind}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="case-cover-scene" src={preview.scene} alt="" loading="lazy" decoding="async" />
-      <div className="case-cover-device">
-        {preview.kind === "desktop" && (
-          <div className="case-cover-browser" aria-hidden="true"><i /><i /><i /></div>
-        )}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="case-cover-screen" src={preview.screen} alt={preview.alt} loading="lazy" decoding="async" />
-      </div>
+    <div className={`case-cover-art shot-${preview.layout}`} style={{ background: preview.bg }}>
+      {preview.photo && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="shot-photo" src={preview.photo} alt="" loading="lazy" decoding="async" />
+      )}
+      {preview.layout === "web" ? (
+        <>
+          <div className="shot-browser">
+            <div className="shot-browser-bar" aria-hidden="true"><i /><i /><i /><span /></div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={preview.screens[0]} alt={preview.alt} loading="lazy" decoding="async" />
+          </div>
+          {preview.screens[1] && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="shot-phone" src={preview.screens[1]} alt="" loading="lazy" decoding="async" />
+          )}
+        </>
+      ) : (
+        <div className="shot-row">
+          {preview.screens.map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={src} className="shot-screen" src={src} alt={i === 1 ? preview.alt : ""} loading="lazy" decoding="async" />
+          ))}
+        </div>
+      )}
     </div>
   ) : (
     <Media src={fallback?.src || study.thumbnail || caseStudyCover(study.slug)} alt={fallback?.alt || study.thumbnail_alt || study.title} label={study.title} />
