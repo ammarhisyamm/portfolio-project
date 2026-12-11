@@ -1429,3 +1429,8 @@ html[data-intro]:has(.intro), html[data-intro]:has(.intro) body { overflow: hidd
 @media (prefers-reduced-motion: reduce) {
   .work-panel:not([hidden]) { animation: none; }
 }
+@media (hover: hover) and (pointer: fine) {
+  .group:hover > .case-cover-plain .case-cover-desktop .case-cover-device { transform: translateY(-6px); }
+  .group:hover > .case-cover-plain .case-cover-mobile .case-cover-device { transform: translate(-50%, -6px); }
+}
+.fixed[data-lenis-prevent] .case-cover-plain { background: #ebebea; }

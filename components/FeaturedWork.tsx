@@ -49,7 +49,7 @@ export default function FeaturedWork({
           const meta = [p.client, p.role, p.year].filter(Boolean);
           return (
             <article key={p.slug} data-stagger className="work-card group">
-              <CaseStudyCover study={p} onOpen={() => onOpen(p)} plain />
+              <CaseStudyCover study={p} onOpen={() => onOpen(p)} />
               <div className="mt-5 grid gap-2.5 sm:mt-6">
                 <h3 className="text-[17px] font-medium leading-snug tracking-[-0.02em] text-ink sm:text-[18px]">
                   <button type="button" onClick={() => onOpen(p)} className="text-left focus-visible:outline-2 focus-visible:outline-offset-4">{p.title}</button>

@@ -3,7 +3,7 @@ import { cardCover, caseStudyCover } from "@/lib/case-study-visuals";
 import { caseStudyPreview } from "@/lib/case-study-previews";
 import Media from "./Media";
 
-export default function CaseStudyCover({ study, onOpen, plain = false }: { study: CaseStudy; onOpen?: () => void; plain?: boolean }) {
+export default function CaseStudyCover({ study, onOpen, plain = true }: { study: CaseStudy; onOpen?: () => void; plain?: boolean }) {
   const preview = caseStudyPreview(study.slug);
   const fallback = cardCover(study.slug);
   const artwork = preview ? (
