@@ -194,7 +194,7 @@ export default function AboutPhotoCarousel({ items }: { items: AboutGalleryItem[
       <div className="section-head">
         <div>
           <span className="kicker">Photo album</span>
-          <h2 id="about-album-title" className="t-title mt-1">A few frames beyond the screen.</h2>
+          <h2 id="about-album-title" className="t-section mt-2">A few frames beyond the screen.</h2>
         </div>
         <p className="t-caption max-w-[280px]">
           {closed ? "Open the cover to start." : wide ? "Click a page, drag it across the spine, or use the arrows." : "Swipe the page, or use the arrows."}

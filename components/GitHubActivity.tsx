@@ -49,10 +49,10 @@ export default function GitHubActivity({ username }: { username: string }) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <span className="kicker">GitHub activity</span>
-          <h2 id="github-title" className="t-title mt-3">
+          <h2 id="github-title" className="t-section mt-2">
             Contributions over the past year
           </h2>
-          <p className="t-lede mt-2">
+          <p className="mt-1.5 text-[14px] text-sub">
             {activity ? `${activity.total.toLocaleString()} contributions` : error ? "Activity is temporarily unavailable." : "Loading contribution activity..."}
           </p>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import type { CaseStudy, HomeCategory } from "@/lib/content";
 import SelectedWork from "./SelectedWork";
 import CategoryStacks from "./CategoryStacks";
@@ -16,6 +17,7 @@ export default function HomeWork({ caseStudies, categories }: { caseStudies: Cas
   const [tab, setTab] = useState<Tab>("projects");
   const tabs = categories.length ? TABS : TABS.slice(0, 1);
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const reduce = useReducedMotion();
 
   const onKey = (event: React.KeyboardEvent, index: number) => {
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
@@ -42,7 +44,15 @@ export default function HomeWork({ caseStudies, categories }: { caseStudies: Cas
             onKeyDown={(event) => onKey(event, i)}
             className="work-tab"
           >
-            {t.label}
+            {tab === t.key && (
+              <motion.span
+                layoutId="work-tab-pill"
+                className="work-tab-pill"
+                transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 36, mass: 0.8 }}
+                aria-hidden="true"
+              />
+            )}
+            <span className="relative">{t.label}</span>
           </button>
         ))}
       </div>

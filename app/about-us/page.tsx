@@ -43,7 +43,7 @@ export default async function AboutUsPage() {
 
       <section className="panel p-5 sm:p-8" aria-labelledby="approach-title">
         <span className="kicker">How I work</span>
-        <h2 id="approach-title" className="t-title mt-3">
+        <h2 id="approach-title" className="t-section mt-2">
           {about.philosophyTitle}
         </h2>
         <p className="t-lede mt-3">{about.philosophyBody}</p>
@@ -57,9 +57,8 @@ export default async function AboutUsPage() {
 
       <section className="panel p-5 sm:p-8" aria-labelledby="capabilities-title">
         <div>
-          <h2 id="capabilities-title" className="t-title">How I can help</h2>
-          <p className="t-lede mt-2">From understanding the people involved to getting the design built.</p>
-        </div>
+          <h2 id="capabilities-title" className="t-section">How I can help</h2>
+          </div>
         {[
           { title: "Understand the problem", items: ["Product strategy", "UX research", "Competitor analysis", "Product audits"] },
           { title: "Shape the experience", items: ["User flows and information architecture", "Wireframing", "Prototyping", "Interaction design"] },
@@ -79,8 +78,7 @@ export default async function AboutUsPage() {
 
       <section className="panel p-5 sm:p-8" aria-labelledby="industries-title">
         <div>
-          <h2 id="industries-title" className="t-title">Products and sectors</h2>
-          <p className="t-lede mt-2">Areas I’ve designed for in projects and explorations.</p>
+          <h2 id="industries-title" className="t-section">Products and sectors</h2>
         </div>
         <ul className="mt-6 flex flex-wrap gap-2.5">
           {sectors.map((sector) => {
@@ -97,8 +95,7 @@ export default async function AboutUsPage() {
 
       <section className="panel p-5 sm:p-8" aria-labelledby="tools-title">
         <div>
-          <h2 id="tools-title" className="t-title">Tools and collaboration</h2>
-          <p className="t-lede mt-2">Tools I use to map ideas, design interfaces, build prototypes, and work with the team.</p>
+          <h2 id="tools-title" className="t-section">Tools and collaboration</h2>
         </div>
         <div className="mt-6 flex flex-wrap gap-3" aria-label="Design and collaboration tools">
           {toolLogos.map((tool) => (
