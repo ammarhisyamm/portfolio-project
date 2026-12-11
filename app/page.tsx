@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import ExperienceAccordion from "@/components/ExperienceAccordion";
-import CategoryStacks from "@/components/CategoryStacks";
 import RestoreScroll from "@/components/RestoreScroll";
-import SelectedWork from "@/components/SelectedWork";
+import HomeWork from "@/components/HomeWork";
 import HomeEntrance from "@/components/HomeEntrance";
 import MuseumExperience from "@/components/MuseumExperience";
 import BlogPanel from "@/components/BlogPanel";
@@ -53,21 +52,9 @@ export default async function HomePage() {
           cvUrl={content.about.cvUrl}
         />
 
-        <section id="selected-work" className="panel scroll-mt-28 p-5 sm:p-8" aria-labelledby="selected-work-title">
-          <div className="section-head">
-            <div>
-              <h2 id="selected-work-title" className="t-title">Selected work</h2>
-              <p className="t-lede">A few projects, from the first question to a shipped product, with the decisions in between.</p>
-            </div>
-          </div>
-          <div className="mt-8">
-            <SelectedWork caseStudies={featured} />
-          </div>
-        </section>
+        <HomeWork caseStudies={featured} categories={withShowcase(content.homeCategories)} />
 
         <ExperienceAccordion items={content.experience} />
-
-        <CategoryStacks categories={withShowcase(content.homeCategories)} />
 
         <BlogPanel posts={posts} />
 

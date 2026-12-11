@@ -36,19 +36,19 @@ function previewKindFor(category: HomeCategory): PreviewKind {
   return "desktop";
 }
 
-export default function CategoryStacks({ categories }: { categories: HomeCategory[] }) {
+export default function CategoryStacks({ categories, bare = false }: { categories: HomeCategory[]; bare?: boolean }) {
   const [feed, setFeed] = useState<HomeCategory | null>(null);
   if (categories.length === 0) return null;
 
+  const Wrap = bare ? "div" : "section";
   return (
-    <section className="panel p-5 sm:p-8" aria-labelledby="exploration-title">
-      <div className="section-head">
-        <div>
-          <h2 id="exploration-title" className="t-title">Design exploration</h2>
-          <p className="t-lede">Visual work outside the case studies. Open a stack to look through it.</p>
+    <Wrap {...(bare ? {} : { className: "panel p-5 sm:p-8", "aria-labelledby": "exploration-title" })}>
+      {!bare && (
+        <div className="section-head">
+          <h2 id="exploration-title" className="t-section">Design exploration</h2>
         </div>
-      </div>
-      <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2">
+      )}
+      <div className={`${bare ? "" : "mt-6 "}grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2`}>
         {categories.map((cat) => (
           <CategoryStack key={cat.key} cat={cat} onOpen={() => setFeed(cat)} />
         ))}
@@ -56,7 +56,7 @@ export default function CategoryStacks({ categories }: { categories: HomeCategor
 
       {/* Portalled: a transformed ancestor would otherwise trap the fixed overlay. */}
       {feed && createPortal(<FeedOverlay cat={feed} onClose={() => setFeed(null)} />, document.body)}
-    </section>
+    </Wrap>
   );
 }
 
