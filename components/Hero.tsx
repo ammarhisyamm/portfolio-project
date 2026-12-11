@@ -86,7 +86,7 @@ export default function Hero({ name, title, headline, intro, available, socials,
 
         <h2
           aria-label={headline}
-          className="t-display max-w-[19ch]"
+          className="t-hero max-w-[20ch]"
         >
           {splitWords(headline).map((word, i) => (
             <span key={i} data-hero-word className="inline-block will-change-transform">
