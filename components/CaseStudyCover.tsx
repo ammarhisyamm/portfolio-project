@@ -3,13 +3,15 @@ import { cardCover, caseStudyCover } from "@/lib/case-study-visuals";
 import { caseStudyPreview } from "@/lib/case-study-previews";
 import Media from "./Media";
 
-export default function CaseStudyCover({ study, onOpen }: { study: CaseStudy; onOpen?: () => void }) {
+export default function CaseStudyCover({ study, onOpen, plain = true }: { study: CaseStudy; onOpen?: () => void; plain?: boolean }) {
   const preview = caseStudyPreview(study.slug);
   const fallback = cardCover(study.slug);
   const artwork = preview ? (
     <div className={`case-cover-art case-cover-${preview.kind}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="case-cover-scene" src={preview.scene} alt="" loading="lazy" decoding="async" />
+      {!plain && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="case-cover-scene" src={preview.scene} alt="" loading="lazy" decoding="async" />
+      )}
       <div className="case-cover-device">
         {preview.kind === "desktop" && (
           <div className="case-cover-browser" aria-hidden="true"><i /><i /><i /></div>
@@ -23,7 +25,7 @@ export default function CaseStudyCover({ study, onOpen }: { study: CaseStudy; on
   );
 
   return (
-    <div className="case-cover">
+    <div className={`case-cover${plain ? " case-cover-plain" : ""}`}>
       {onOpen ? (
         <button type="button" onClick={onOpen} className="case-cover-open" aria-label={`Read ${study.title} case study`}>
           {artwork}

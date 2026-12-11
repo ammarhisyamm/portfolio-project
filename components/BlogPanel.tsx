@@ -8,15 +8,12 @@ export default function BlogPanel({ posts }: { posts: BlogSummary[] }) {
   return (
     <Reveal className="panel p-5 sm:p-8">
       <div className="section-head">
-        <div>
-          <h2 className="t-title">From the blog</h2>
-          <p className="t-lede">Personal essays on faith, growth and everyday life.</p>
-        </div>
+        <h2 className="t-section">From the blog</h2>
         <Link href="/blog" className="link-arrow">
           All articles <ArrowRight size={14} aria-hidden="true" />
         </Link>
       </div>
-      <ul className="mt-6 border-t border-line">
+      <ul className="mt-5 border-t border-line">
         {posts.slice(0, 3).map((post) => (
           <li key={post.slug} className="border-b border-line">
             <Link href={`/blog/${post.slug}`} className="group flex items-center gap-4 py-4 no-underline">

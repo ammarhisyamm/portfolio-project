@@ -14,12 +14,9 @@ export default function ExperienceAccordion({ items }: { items: ExperienceItem[]
   return (
     <section className="panel p-5 sm:p-8" aria-labelledby="experience-title">
       <div className="section-head">
-        <div>
-          <h2 id="experience-title" className="t-title">Working experience</h2>
-          <p className="t-lede">The teams I&apos;ve worked with and what I looked after there.</p>
-        </div>
+        <h2 id="experience-title" className="t-section">Working experience</h2>
       </div>
-      <div className="mt-6 border-t border-line">
+      <div className="mt-5 border-t border-line">
         {items.map((job, i) => {
           const isOpen = open === i;
           const images = job.images?.filter(Boolean) ?? [];

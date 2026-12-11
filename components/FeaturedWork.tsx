@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { reducedMotion } from "@/lib/utils";
 import type { CaseStudy } from "@/lib/content";
@@ -44,44 +44,34 @@ export default function FeaturedWork({
 
   return (
     <div ref={ref}>
-      {visible.map((p, i) => (
-        <article
-          key={p.slug}
-          data-stagger
-          className={`group block w-full text-left no-underline focus-visible:outline-2 focus-visible:outline-offset-4 ${
-            i > 0 ? "border-t border-line" : ""
-          }`}
-        >
-          <div className={`grid gap-5 sm:gap-6 ${i > 0 ? "pb-7 pt-7 sm:pb-9 sm:pt-9" : "pb-7 sm:pb-9"}`}>
-            {(p.year || p.category) && <span className="kicker -mb-3 sm:-mb-4">{[p.year, p.category].filter(Boolean).join(" · ")}</span>}
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
-              <h3 className="flex items-center gap-2.5 text-[clamp(19px,2.2vw,21px)] font-medium leading-snug tracking-[-0.03em]">
-                <button type="button" onClick={() => onOpen(p)} className="text-left focus-visible:outline-2 focus-visible:outline-offset-4">{p.title}</button>
-                <ArrowUpRight
-                  size={18}
-                  strokeWidth={1.6}
-                  className="shrink-0 text-ink opacity-0 transition-all duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                  aria-hidden="true"
-                />
-              </h3>
-            </div>
-
-            <CaseStudyCover study={p} onOpen={() => onOpen(p)} />
-
-            {p.short_description && (
-              <p className="t-lede">
-                {p.short_description}
-              </p>
-            )}
-            <button type="button" onClick={() => onOpen(p)} className="link-arrow -mt-1 w-fit text-ink group-hover:bg-[length:100%_1px]">
-              Read case study
-              <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5" />
-            </button>
-          </div>
-        </article>
-      ))}
+      <div className="grid gap-12 sm:gap-14">
+        {visible.map((p) => {
+          const meta = [p.client, p.role, p.year].filter(Boolean);
+          return (
+            <article key={p.slug} data-stagger className="work-card group">
+              <CaseStudyCover study={p} onOpen={() => onOpen(p)} />
+              <div className="mt-5 grid gap-2.5 sm:mt-6">
+                <h3 className="text-[17px] font-medium leading-snug tracking-[-0.02em] text-ink sm:text-[18px]">
+                  <button type="button" onClick={() => onOpen(p)} className="text-left focus-visible:outline-2 focus-visible:outline-offset-4">{p.title}</button>
+                </h3>
+                {p.short_description && <p className="max-w-[600px] text-pretty text-[15px] leading-[1.6] text-sub">{p.short_description}</p>}
+                {meta.length > 0 && (
+                  <p className="flex flex-wrap items-center gap-x-2 text-[14px] text-muted">
+                    {meta.map((item, i) => (
+                      <span key={item} className="contents">
+                        {i > 0 && <span aria-hidden="true">·</span>}
+                        <span>{item}</span>
+                      </span>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
       {caseStudies.length > INITIAL_COUNT && (
-        <div className="border-t border-line pt-7 sm:pt-9">
+        <div className="mt-10 sm:mt-12">
           <button
             type="button"
             onClick={() => setShowAll((current) => !current)}
