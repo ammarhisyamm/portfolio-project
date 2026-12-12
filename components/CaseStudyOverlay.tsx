@@ -185,7 +185,7 @@ export default function CaseStudyOverlay({
                       setShortFor(value ? cs.slug : undefined);
                       if (scroller.current) scroller.current.scrollTop = 0;
                     }}
-                    className={`relative rounded-full px-3 py-1.5 transition-colors duration-200 ${short === value ? "text-white" : "text-sub hover:text-ink"}`}
+                    className={`relative rounded-full px-3 py-1.5 transition-colors duration-200 ${short === value ? "text-panel" : "text-sub hover:text-ink"}`}
                   >
                     {short === value && (
                       <motion.span layoutId="cs-length" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 500, damping: 38 }} />
