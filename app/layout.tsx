@@ -11,6 +11,7 @@ import DesignLabLauncher from "@/components/DesignLabLauncher";
 import IntroLoader from "@/components/IntroLoader";
 import ScrollReveal from "@/components/ScrollReveal";
 import { INTRO_BOOTSTRAP } from "@/lib/intro";
+import { THEME_BOOTSTRAP } from "@/lib/theme";
 import { getContent } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
@@ -67,6 +68,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: `try{var q=new URLSearchParams(location.search);if(location.pathname==='/'&&q.get('view')!=='classic'&&(q.get('entrance')==='1'||((q.get('museum')==='1'||sessionStorage.getItem('hisyam.portfolio.view.v1')==='museum')&&sessionStorage.getItem('hisyam.home-entrance.seen.v3')!=='1')))document.documentElement.setAttribute('data-studio-pending','true')}catch(e){}` }} />
         {/* The first-load intro plays once per session on the classic home page, never over a museum visit, a shared case study link, or reduced motion. */}
         <script dangerouslySetInnerHTML={{ __html: INTRO_BOOTSTRAP }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <link rel="icon" href={content.branding.logo || FALLBACK_ICON} />
       </head>
       <body className={`${manrope.variable} font-sans`}>

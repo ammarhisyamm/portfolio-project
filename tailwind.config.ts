@@ -5,13 +5,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#f5f5f5",
-        panel: "#ffffff",
-        ink: "#161616",
-        sub: "#4d4d4d",
-        muted: "#6f6f6f",
-        line: "#F4F4F4",
-        "line-strong": "#F4F4F4",
+        bg: "rgb(var(--c-bg) / <alpha-value>)",
+        panel: "rgb(var(--c-panel) / <alpha-value>)",
+        ink: "rgb(var(--c-ink) / <alpha-value>)",
+        sub: "rgb(var(--c-sub) / <alpha-value>)",
+        muted: "rgb(var(--c-muted) / <alpha-value>)",
+        line: "rgb(var(--c-line) / <alpha-value>)",
+        "line-strong": "rgb(var(--c-line) / <alpha-value>)",
         accent: "#3da06a",
         "accent-soft": "#e7f4ec",
         "accent-ink": "#2c7a4c",

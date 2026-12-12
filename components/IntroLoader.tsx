@@ -6,7 +6,6 @@ import { INTRO_EXPLORATIONS } from "@/lib/intro-explorations";
 import { INTRO_KEY, shouldPlayIntro } from "@/lib/intro";
 
 const DURATION = 1500;
-const LINES = ["Gathering the explorations", "A few ideas, in motion", "Opening the studio"];
 
 /**
  * A short first-load moment: website and mobile explorations drop onto a stack while a counter
@@ -52,7 +51,7 @@ export default function IntroLoader() {
         setPhase("done");
         root.removeAttribute("data-intro");
         window.dispatchEvent(new Event("portfolio:intro-complete"));
-      }, 900);
+      }, 760);
     };
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / DURATION);
@@ -76,7 +75,6 @@ export default function IntroLoader() {
   }, [pathname]);
 
   if (phase === "done") return null;
-  const line = LINES[Math.min(LINES.length - 1, Math.floor(count / 34))];
 
   return (
     <div className={`intro${phase === "leave" ? " is-leaving" : ""}`} aria-hidden="true">
@@ -86,12 +84,10 @@ export default function IntroLoader() {
           <img key={cover.src} src={cover.src} alt="" className="intro-card" style={{ "--i": i } as CSSProperties} decoding="async" />
         ))}
       </div>
-      <div className="intro-meta">
-        <span className="intro-name">Hisyam Fakhrudin</span>
-        <span className="intro-line">{count >= 100 ? "Welcome in" : line}</span>
-        <span className="intro-count">{String(count).padStart(3, "0")}</span>
+      <div className="intro-progress">
+        <span className="intro-track"><span className="intro-bar" style={{ transform: `scaleX(${count / 100})` }} /></span>
+        <span className="intro-count">{count}%</span>
       </div>
-      <span className="intro-bar" style={{ transform: `scaleX(${count / 100})` }} />
       <span className="intro-skip">Tap or click to skip</span>
     </div>
   );

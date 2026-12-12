@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import Clock from "./Clock";
+import ThemeToggle from "./ThemeToggle";
 
 const LOGO_SHADOW = "inset 0 0 0 2px rgba(255,255,255,0.9), 0 10px 24px -12px rgba(22,22,22,0.22)";
 
@@ -77,8 +78,9 @@ export default function SiteHeader({ logo, workLabel }: { logo?: string; workLab
           })}
         </nav>
 
-        <div className="flex items-center justify-end">
+        <div className="col-start-3 flex items-center justify-end gap-3">
           <Clock />
+          <ThemeToggle />
         </div>
       </div>
     </header>
